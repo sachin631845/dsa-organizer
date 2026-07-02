@@ -1,28 +1,26 @@
 package com.sachin.service;
 
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class FolderOrganizer {
 
-    public static void moveProblem(String sourceFolder,
-                                   String destinationFolder)
+    public static void createDestination(Path destination)
             throws IOException {
 
-        Path source = Paths.get(sourceFolder);
+        if (!Files.exists(destination)) {
 
-        Path destination = Paths.get(destinationFolder);
+            Files.createDirectories(destination);
 
-        Files.createDirectories(destination.getParent());
+            System.out.println("Created : " + destination);
 
-        Files.move(
-                source,
-                destination,
-                StandardCopyOption.REPLACE_EXISTING
-        );
+        } else {
 
-        System.out.println("Moved Successfully!");
-        System.out.println(destination);
+            System.out.println("Already Exists : " + destination);
+
+        }
+
     }
 
 }
