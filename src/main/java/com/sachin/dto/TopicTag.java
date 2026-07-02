@@ -2,6 +2,9 @@ package com.sachin.dto;
 
 public class TopicTag {
 
-    public String name;
+    private String name;
 
+    public String getName() {
+        return name;
+    }
 }
